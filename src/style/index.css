@@ -1,76 +1,135 @@
 @import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
 
-/* Light theme (default) */
 @theme {
-  --color-bg: #f3f4f6;
-  --color-alt: #ffffff;
-  --color-text: #202224;
-  --color-primary: #4880ff;
-  --color-card: #ffffff;
-  --color-border: #e5e7eb;
-  --color-input: #eeeeee;
-  --color-table-head: #eeeeee;
-  --color-table-hover: #eeeeee;
-  --color-table-border: #e5e7eb;
-  --color-muted: #9ca3af;
-  --color-overlay: #000000;
-  --color-danger: #ef4444;
-  --color-star: #FFD56D;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --color-surface: #ffffff;
+  --color-sunken: #eff3f1;
+  --color-line: #d5ddd9;
+  --color-ink: #14241f;
+  --color-muted: #55665f;
+  --color-brand: #0f8a68;
+  --color-brand-deep: #12352c;
+  --color-brand-text: #0b6e53;
+  --color-tape: #ffd02e;
+  --color-danger: #b3261e;
+  --color-previous: #a3b1ab;
+  --color-hold: #fbe3df;
+  --color-shipped: #dfeaf8;
+  --color-delivered: #dcf1e8;
 }
 
-/* Override dark variant to use class strategy (matches ThemeContext) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Dark theme — plain CSS so .dark class toggles values */
 .dark {
-  --color-bg: #1b2431;
-  --color-alt: #273142;
-  --color-text: #ddd;
-  --color-primary: #4880ff;
-  --color-card: #374151;
-  --color-border: #4b5563;
-  --color-input: #374151;
-  --color-table-head: #374151;
-  --color-table-hover: #374151;
-  --color-table-border: #4b5563;
-  --color-muted: #6b7280;
-  --color-overlay: #000000;
-  --color-danger: #ef4444;
-  --color-star: #FFD56D;
+  color-scheme: dark;
+  --color-surface: #14251f;
+  --color-sunken: #1d332b;
+  --color-line: #31493f;
+  --color-ink: #e8efec;
+  --color-muted: #a5b6ae;
+  --color-brand: #2fa57f;
+  --color-brand-deep: #0c1a15;
+  --color-brand-text: #6fd3b1;
+  --color-danger: #ff9d92;
+  --color-previous: #6d837a;
+  --color-hold: #55302b;
+  --color-shipped: #24405e;
+  --color-delivered: #1b4d3c;
 }
 
-body {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-}
-main {
-  @apply p-4 pt-6;
-}
-.dashboard-layout {
-  @apply grid min-h-screen gap-4  grid-cols-1 md:gap-0 md:grid-cols-[auto_1fr] grid-rows-[auto_1fr];
-}
-.page-head {
-  @apply text-[2rem] bg-transparent;
-}
-
-@media (width >= 48rem) {
-  .dashboard-layout {
-    grid-template-areas: "header header" "aside main" "aside main";
+@layer base {
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
   }
-  .dashboard-header {
-    grid-area: header;
+  button:not(:disabled),
+  select {
+    cursor: pointer;
   }
-  .dashboard-aside {
-    grid-area: aside;
-  }
-  .dashboard-main {
-    grid-area: main;
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
   }
 }
 
-.mailbox-layout {
-  display: grid;
-  grid-template-columns: 250px 1fr;
-  gap: 1rem;
-  margin-top: 1rem;
+@utility display {
+  font-stretch: 112%;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+
+/* The briefing is a strip of packing tape, cut by the dispenser on the right */
+@utility tape {
+  --tooth: 9px;
+  background: var(--color-tape);
+  color: #14241f;
+  @media (width >= 48rem) {
+    padding-right: calc(var(--tooth) + 2rem);
+    -webkit-mask:
+      linear-gradient(#000 0 0) left / calc(100% - var(--tooth)) 100% no-repeat,
+      conic-gradient(from 225deg at var(--tooth) 50%, #0000, #000 1deg 89deg, #0000 90deg)
+        right / var(--tooth) calc(var(--tooth) * 2) repeat-y;
+    mask:
+      linear-gradient(#000 0 0) left / calc(100% - var(--tooth)) 100% no-repeat,
+      conic-gradient(from 225deg at var(--tooth) 50%, #0000, #000 1deg 89deg, #0000 90deg)
+        right / var(--tooth) calc(var(--tooth) * 2) repeat-y;
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding-inline: 0.875rem;
+  border-radius: 4px;
+  border: 1px solid var(--color-line);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  &:hover:not(:disabled) {
+    background: var(--color-sunken);
+  }
+  &:disabled {
+    opacity: 0.4;
+  }
+}
+
+@utility btn-primary {
+  background: var(--color-brand-deep);
+  border-color: var(--color-brand-deep);
+  color: #fff;
+  &:hover:not(:disabled) {
+    background: #1c4c40;
+  }
+  .dark & {
+    background: var(--color-brand-text);
+    border-color: var(--color-brand-text);
+    color: #0c1a15;
+  }
+  .dark &:hover:not(:disabled) {
+    background: #8fe0c5;
+  }
+}
+
+@utility field {
+  min-height: 2.5rem;
+  padding-inline: 0.75rem;
+  border-radius: 4px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .notice {
+    animation: notice-in 0.2s ease-out;
+  }
+  @keyframes notice-in {
+    from {
+      transform: translateY(1rem);
+      opacity: 0;
+    }
+  }
 }

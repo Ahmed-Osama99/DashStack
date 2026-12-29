@@ -1,72 +1,68 @@
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faXmark,
-  faList,
-  faBox,
-  faTachometerAlt,
-  faBoxOpen,
-  faHeart,
+  faBoxesStacked,
+  faClipboardList,
+  faMoon,
+  faReceipt,
+  faSun,
 } from "@fortawesome/free-solid-svg-icons";
-const links = [
-  { path: "/", title: "Dashboard", icon: faTachometerAlt },
-  { path: "/products", title: "Products", icon: faBoxOpen },
-  { path: "/favorites", title: "Favorites", icon: faHeart },
-  { path: "/orders", title: "Order Lists", icon: faList },
-  { path: "/stock", title: "Product Stock", icon: faBox },
+import { useTheme } from "../hooks/useTheme";
+import { imageUrl } from "../lib/shop";
+
+const LINKS = [
+  { to: "/", label: "Today", icon: faClipboardList },
+  { to: "/orders", label: "Orders", icon: faReceipt },
+  { to: "/products", label: "Products", icon: faBoxesStacked },
 ];
 
-const Sidebar = ({ isSidebarOpen, setIsSidebarOpen }) => {
-  // function for close sidebar after click on navlink (on mobile devices)
-  const handleLinkClick = () => {
-    if (window.innerWidth < 768) setIsSidebarOpen(false);
-  };
-  return (
-    <>
-      {/* backdrop for mobile phones */}
-      {isSidebarOpen && (
-        <div
-          className="fixed inset-0 bg-overlay opacity-50 md:hidden"
-          onClick={() => setIsSidebarOpen(false)}
-        ></div>
-      )}
+const itemClass =
+  "flex flex-1 flex-col items-center justify-center gap-1 rounded py-2 text-xs font-medium text-white/75 hover:text-white md:flex-none md:flex-row md:justify-start md:gap-3 md:px-3 md:text-[0.9375rem]";
 
-      <aside
-        className={`dashboard-aside absolute bg-alt max-w-[14rem] top-0 left-0 bottom-0 transition duration-150 md:block md:relative md:translate-x-0 ${
-          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-        role="navigation"
+// a sidebar on wide screens, a bar at the bottom on phones
+const Sidebar = () => {
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
+
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-20 bg-brand-deep text-white md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:p-4">
+      <Link
+        to="/"
+        className="mb-6 hidden items-center gap-2.5 px-2 pt-1 text-xl md:flex"
       >
-        <button
-          className="block w-fit m-2 ml-auto p-2 bg-bg cursor-pointer rounded-lg transition duration-300 hover:opacity-50 md:hidden"
-          onClick={() => setIsSidebarOpen(false)}
-          aria-label="Close Sidebar"
-        >
-          <FontAwesomeIcon icon={faXmark} />
+        <img src={imageUrl("favicon.svg")} alt="" className="h-8 w-8" />
+        <span className="display">DashStack</span>
+      </Link>
+      <nav
+        aria-label="Main"
+        className="flex px-2 py-1 md:flex-1 md:flex-col md:gap-1 md:p-0"
+      >
+        {LINKS.map(({ to, label, icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === "/"}
+            className={({ isActive }) =>
+              `${itemClass} ${isActive ? "text-white! md:bg-white/12" : ""}`
+            }
+          >
+            {({ isActive }) => (
+              <>
+                <FontAwesomeIcon
+                  icon={icon}
+                  className={`w-5! ${isActive ? "text-tape" : ""}`}
+                />
+                {label}
+              </>
+            )}
+          </NavLink>
+        ))}
+        <button onClick={toggleTheme} className={`${itemClass} md:mt-auto`}>
+          <FontAwesomeIcon icon={isDark ? faSun : faMoon} className="w-5!" />
+          {isDark ? "Light mode" : "Dark mode"}
         </button>
-        <nav>
-          <ul className="space-y-2 px-6 py-4 border-t-1 border-border">
-            {links.map((link) => (
-              <li key={link.title}>
-                <NavLink
-                  to={link.path}
-                  onClick={handleLinkClick}
-                  className={({ isActive }) =>
-                    `relative px-4 py-2 rounded-2xl flex gap-3 items-center transition duration-300 hover:bg-primary ${
-                      isActive &&
-                      "bg-primary before:absolute before:top-0 before:-left-6.5 before:rounded-full before:w-1 before:h-full before:bg-primary"
-                    }`
-                  }
-                >
-                  <FontAwesomeIcon icon={link.icon} className="w-5" />
-                  <span>{link.title}</span>
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </aside>
-    </>
+      </nav>
+    </div>
   );
 };
 

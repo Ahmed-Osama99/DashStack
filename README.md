@@ -1,19 +1,19 @@
 # DashStack
 
-A product, order and stock dashboard built with React and Tailwind CSS.
+A daily dashboard for a small online shop. It opens with one sentence that says what needs doing: how many orders to pack, what is on hold and which products are running out.
 
 **Live demo:** https://ahmed-osama99.github.io/DashStack/
 
-## Features
+## What it does
 
-- Revenue, traffic and transaction charts
-- Product search, favorites and pagination
-- Edit and delete products
-- Order filters by date, type and status, with a calendar built from scratch
+- **Today:** ship or release waiting orders, reorder low stock, and see sales against the period before
+- **Orders:** search, status tabs with counts, status changes, and a calendar filter built from scratch
+- **Products:** how many days each product's stock lasts at its current sales pace, reordering, editing and starring
+- Undo for every change
 - Light and dark mode
-- Responsive layout
+- Works on phones, with the navigation at the bottom
 
-The data is sample data in `src/data`. Product edits stay in memory, so a refresh restores them.
+Every number comes from the same list of orders, so shipping an order or changing its status updates the whole dashboard. The orders are sample data generated relative to today in `src/data/generateOrders.js`. Changes stay in memory, so a refresh restores the demo.
 
 ## Built with
 
