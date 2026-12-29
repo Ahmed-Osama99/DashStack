@@ -1,9 +1,17 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faUser } from "@fortawesome/free-solid-svg-icons";
+import { faBars } from "@fortawesome/free-solid-svg-icons";
 import ThemeButton from "./ThemeButton";
 
 const Header = ({ setIsSidebarOpen }) => {
+  const navigate = useNavigate();
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const query = new FormData(e.currentTarget).get("search").trim();
+    navigate(query ? `/products?q=${encodeURIComponent(query)}` : "/products");
+  };
+
   return (
     <header className="dashboard-header px-2 py-4 flex items-center gap-4 bg-alt transition-colors duration-150">
       <button
@@ -19,19 +27,21 @@ const Header = ({ setIsSidebarOpen }) => {
         </h1>
       </Link>
       <div className="grow flex items-center justify-around">
-        <input
-          type="search"
-          name="search"
-          id="search"
-          placeholder="Search"
-          className="px-4 py-2 bg-input rounded-full w-40 sm:w-1/2 md:w-1/3 focus:outline-2 focus:outline-primary"
-        />
-        <div className="profile flex gap-6">
-          <ThemeButton />
-          <button className="cursor-pointer" aria-label="Go to User page">
-            <FontAwesomeIcon icon={faUser} />
-          </button>
-        </div>
+        <form
+          role="search"
+          onSubmit={handleSearch}
+          className="w-40 sm:w-1/2 md:w-1/3"
+        >
+          <input
+            type="search"
+            name="search"
+            id="search"
+            placeholder="Search products"
+            aria-label="Search products"
+            className="px-4 py-2 bg-input rounded-full w-full focus:outline-2 focus:outline-primary"
+          />
+        </form>
+        <ThemeButton />
       </div>
     </header>
   );

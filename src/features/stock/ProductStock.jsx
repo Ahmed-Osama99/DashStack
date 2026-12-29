@@ -1,18 +1,20 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import products from "../../data/products.json";
+import { useProducts } from "../products/hooks/useProducts";
 import { faPenToSquare, faTrashCan } from "@fortawesome/free-solid-svg-icons";
-import { useMemo } from "react";
+import { useState } from "react";
 import { usePagination } from "../../hooks/usePagination";
 import TablePagination from "../../components/TablePagination";
 
 const ProductStock = () => {
-  const stockData = useMemo(
-    () =>
-      products.categories.flatMap((cat) =>
-        cat.products.map((product) => ({ ...product, category: cat.name })),
-      ),
-    [],
+  const { products, setEditingProduct, deleteProduct } = useProducts();
+  const [query, setQuery] = useState("");
+  const stockData = products.filter((p) =>
+    p.name.toLowerCase().includes(query.trim().toLowerCase()),
   );
+
+  const handleDelete = (product) => {
+    if (window.confirm(`Delete ${product.name}?`)) deleteProduct(product.id);
+  };
 
   const { pageData, startIndex, nextPage, prevPage, endOfPage, totalItems } =
     usePagination(stockData, 7);
@@ -26,6 +28,9 @@ const ProductStock = () => {
           name="stock-search"
           id="stock-search"
           placeholder="Search product name"
+          aria-label="Search product name"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
           className="px-4 py-2 bg-input rounded-full w-full max-w-[20rem] focus:outline-2 focus:outline-primary"
         />
       </div>
@@ -47,7 +52,7 @@ const ProductStock = () => {
                 Price
               </th>
               <th scope="col" className="px-6 py-4">
-                Piece
+                In Stock
               </th>
               <th scope="col" className="px-6 py-4">
                 Available Color
@@ -91,16 +96,29 @@ const ProductStock = () => {
                 </td>
                 <td className="px-6 py-4">
                   <div className="flex gap-2">
-                    <button className="p-2 rounded-lg bg-alt hover:bg-border text-text transition-colors">
+                    <button
+                      onClick={() => setEditingProduct(product)}
+                      aria-label={`Edit ${product.name}`}
+                      className="p-2 rounded-lg bg-alt hover:bg-border text-text transition-colors">
                       <FontAwesomeIcon icon={faPenToSquare} />
                     </button>
-                    <button className="p-2 rounded-lg bg-alt hover:bg-danger/20 text-text hover:text-danger transition-colors">
+                    <button
+                      onClick={() => handleDelete(product)}
+                      aria-label={`Delete ${product.name}`}
+                      className="p-2 rounded-lg bg-alt hover:bg-danger/20 text-text hover:text-danger transition-colors">
                       <FontAwesomeIcon icon={faTrashCan} />
                     </button>
                   </div>
                 </td>
               </tr>
             ))}
+            {pageData.length === 0 && (
+              <tr className="bg-alt">
+                <td colSpan={7} className="px-6 py-10 text-center text-muted">
+                  No products found.
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>

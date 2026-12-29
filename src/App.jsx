@@ -7,6 +7,7 @@ import OrdersList from "./features/orders/OrdersList";
 import ProductStock from "./features/stock/ProductStock";
 import { Routes, Route } from "react-router-dom";
 import Favorites from "./features/products/Favorites";
+import NotFound from "./components/NotFound";
 
 function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -24,7 +25,7 @@ function App() {
         <Route path="/favorites" element={<Favorites />} />
         <Route path="/orders" element={<OrdersList />} />
         <Route path="/stock" element={<ProductStock />} />
-        <Route path="/pricing" element={<Dashboard />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
   );

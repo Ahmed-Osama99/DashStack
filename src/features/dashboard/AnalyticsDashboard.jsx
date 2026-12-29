@@ -39,7 +39,7 @@ const AnalyticsDashboard = () => {
 
   return (
     <div className="p-5">
-      <h1>Dashboard Analytics</h1>
+      <h1 className="page-head mb-4">Dashboard</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Chart 1: Time Series from metrics.json */}
@@ -63,6 +63,7 @@ const AnalyticsDashboard = () => {
                   yAxisId="left"
                   type="monotone"
                   dataKey="revenue"
+                  name="Revenue ($)"
                   stroke="#8884d8"
                   activeDot={{ r: 8 }}
                 />
@@ -70,12 +71,12 @@ const AnalyticsDashboard = () => {
                   yAxisId="right"
                   type="monotone"
                   dataKey="activeUsers"
+                  name="Active users"
                   stroke="#82ca9d"
                 />
               </LineChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-xs text-muted">Source: src/data/metrics.json</p>
         </div>
 
         {/* Chart 2: Aggregated Data from transactions.json */}
@@ -92,13 +93,10 @@ const AnalyticsDashboard = () => {
                 <YAxis />
                 <Tooltip />
                 <Legend />
-                <Bar dataKey="count" fill="#8884d8" name="Transaction Count" />
+                <Bar dataKey="count" fill="#8884d8" name="Transactions" />
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-xs text-muted">
-            Source: src/data/transactions.json (Aggregated)
-          </p>
         </div>
       </div>
     </div>
