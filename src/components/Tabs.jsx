@@ -3,7 +3,7 @@ const Tabs = ({ label, options, value, onChange }) => (
   <div
     role="group"
     aria-label={label}
-    className="flex gap-6 overflow-x-auto border-b border-line px-4 md:px-8"
+    className="flex gap-6 overflow-x-auto overflow-y-hidden border-b [scrollbar-width:none] border-line px-4 md:px-8"
   >
     {options.map((option) => {
       const isActive = option.id === value;
@@ -12,7 +12,7 @@ const Tabs = ({ label, options, value, onChange }) => (
           key={option.id}
           aria-pressed={isActive}
           onClick={() => onChange(option.id)}
-          className={`-mb-px flex items-baseline gap-2 border-b-3 py-3 whitespace-nowrap -outline-offset-2 ${
+          className={`flex items-baseline gap-2 border-b-3 py-3 whitespace-nowrap -outline-offset-2 ${
             isActive
               ? "border-brand font-semibold"
               : "border-transparent text-muted hover:text-ink"
