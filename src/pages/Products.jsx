@@ -20,7 +20,9 @@ const EMPTY_TEXT = {
 // a bar of the next 30 days, filled for as long as the stock lasts
 const StockBar = ({ product }) => (
   <div>
-    <p className={product.isLow ? "font-semibold text-danger" : ""}>
+    <p
+      className={`whitespace-nowrap ${product.isLow ? "font-semibold text-danger" : ""}`}
+    >
       {product.stock === 0
         ? "Out of stock"
         : product.daysLeft > 90

@@ -15,7 +15,7 @@ const Notice = () => {
   return (
     <div
       role="status"
-      className="pointer-events-none fixed inset-x-4 bottom-20 z-30 flex justify-center md:bottom-6"
+      className="pointer-events-none fixed inset-x-4 bottom-20 z-30 flex justify-center lg:bottom-6"
     >
       {notice && (
         <div

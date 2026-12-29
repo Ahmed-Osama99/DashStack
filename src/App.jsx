@@ -8,7 +8,7 @@ import NotFound from "./pages/NotFound";
 
 function App() {
   return (
-    <div className="min-h-dvh pb-20 md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:pb-0">
+    <div className="min-h-dvh pb-20 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:pb-0">
       <Sidebar />
       <main className="min-w-0 pb-12">
         <Routes>

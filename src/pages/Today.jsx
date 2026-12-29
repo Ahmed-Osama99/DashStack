@@ -209,7 +209,7 @@ const Sales = ({ orders, products }) => {
           ))}
         </div>
       </SectionHead>
-      <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <div>
           <p className="display text-5xl">{formatMoney(current)}</p>
           <p className="mt-1 mb-5 text-muted">
@@ -259,7 +259,7 @@ const Today = () => {
         low={products.filter((p) => p.isLow).length}
       />
       <div className="px-4 pt-8 md:px-8">
-        <div className="mb-12 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+        <div className="mb-12 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-2">
           <Queue orders={orders} products={products} />
           <RunningOut products={products} />
         </div>
