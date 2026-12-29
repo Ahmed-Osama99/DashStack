@@ -1,32 +1,30 @@
-import { useState } from "react";
-import Header from "./components/Header";
+import { Navigate, Route, Routes } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
-import Dashboard from "./features/dashboard/Dashboard";
-import Products from "./features/products/Products";
-import OrdersList from "./features/orders/OrdersList";
-import ProductStock from "./features/stock/ProductStock";
-import { Routes, Route } from "react-router-dom";
-import Favorites from "./features/products/Favorites";
-import NotFound from "./components/NotFound";
+import Notice from "./components/Notice";
+import Today from "./pages/Today";
+import Orders from "./pages/Orders";
+import Products from "./pages/Products";
+import NotFound from "./pages/NotFound";
 
 function App() {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
   return (
-    <div className="dashboard-layout">
-      <Header setIsSidebarOpen={setIsSidebarOpen} />
-      <Sidebar
-        isSidebarOpen={isSidebarOpen}
-        setIsSidebarOpen={setIsSidebarOpen}
-      />
-      <Routes>
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/products" element={<Products />} />
-        <Route path="/favorites" element={<Favorites />} />
-        <Route path="/orders" element={<OrdersList />} />
-        <Route path="/stock" element={<ProductStock />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+    <div className="min-h-dvh pb-20 md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:pb-0">
+      <Sidebar />
+      <main className="min-w-0 pb-12">
+        <Routes>
+          <Route path="/" element={<Today />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/products" element={<Products />} />
+          {/* pages from the previous version */}
+          <Route path="/stock" element={<Navigate to="/products" replace />} />
+          <Route
+            path="/favorites"
+            element={<Navigate to="/products?show=starred" replace />}
+          />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Notice />
     </div>
   );
 }
