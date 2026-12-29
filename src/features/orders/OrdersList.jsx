@@ -56,6 +56,13 @@ const OrdersList = () => {
             {pageData.map((order) => (
               <OrderItem order={order} key={order.id} />
             ))}
+            {pageData.length === 0 && (
+              <tr className="bg-alt">
+                <td colSpan={6} className="px-6 py-10 text-center text-muted">
+                  No orders match these filters.
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>

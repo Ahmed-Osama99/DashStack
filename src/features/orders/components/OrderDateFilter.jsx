@@ -5,7 +5,6 @@ import { faAngleRight, faAngleLeft } from "@fortawesome/free-solid-svg-icons";
 import { useFilters } from "../hooks/useFilters";
 // Calendar component from scratch (you can import Calendar from 'react-calendar')
 const OrderDateFilter = () => {
-  const [currentDate, setCurrentDate] = useState(new Date());
   const daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   // Filters context
   const {
@@ -14,7 +13,12 @@ const OrderDateFilter = () => {
     toggleChosenFilter,
     formatDisplayDate,
     filterHandle,
+    ordersData,
   } = useFilters();
+  // open on the month that has orders
+  const [currentDate, setCurrentDate] = useState(
+    () => new Date(ordersData[0].date),
+  );
 
   const handleNextMonth = () => {
     setCurrentDate(
@@ -34,7 +38,7 @@ const OrderDateFilter = () => {
 
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const firstDayIndex = new Date(year, month, 1).getDay(); // 0 = Sun
-    const daysInPrevMonth = new Date(year, month - 1, 0).getDate();
+    const daysInPrevMonth = new Date(year, month, 0).getDate();
 
     const daysArray = [];
     // get padding days from prev month

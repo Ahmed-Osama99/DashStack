@@ -8,10 +8,10 @@ export const FiltersProvider = ({ children }) => {
   const [chosenDates, setChosenDates] = useState([]);
   const [chosenTypes, setChosenTypes] = useState([]);
   const [chosenStatus, setChosenStatus] = useState([]);
-  const [filteredOrders, setFilteredOrders] = useState([]);
+  const [filteredOrders, setFilteredOrders] = useState(null); // null = no filter applied
   const [openFilter, setOpenFilter] = useState(null);
   const dataWillDisplay = useMemo(() => {
-    return filteredOrders.length ? filteredOrders : ordersData;
+    return filteredOrders ?? ordersData;
   }, [filteredOrders, ordersData]);
   // toggle chosen filter (date, type, status)
   const toggleChosenFilter = (filterType, filterTypeSetter, item) => {
@@ -60,7 +60,7 @@ export const FiltersProvider = ({ children }) => {
   }, [chosenDates, chosenTypes, chosenStatus, ordersData]);
 
   const resetAllFilters = () => {
-    setFilteredOrders([]);
+    setFilteredOrders(null);
     setChosenDates([]);
     setChosenTypes([]);
     setChosenStatus([]);
